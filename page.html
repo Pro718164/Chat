@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone Bot</title>
+<style>
+body{font-family:sans-serif;margin:0;padding:12px 12px 130px;background:#111;color:#eee}
+.m{padding:10px;margin:8px 0;border-radius:10px;background:#222;white-space:pre-wrap;word-break:break-word}
+.me{background:#1d4ed8}
+form{position:fixed;bottom:0;left:0;right:0;background:#111;padding:10px}
+input[type=text],input[type=password]{padding:10px;font-size:16px}
+#q{width:68%}
+</style>
+<div id="chat"></div>
+<form id="f">
+<input id="pin" type="password" placeholder="PIN" size="8">
+<label><input id="s" type="checkbox" checked> Web search</label><br>
+<input id="q" type="text" placeholder="Message likho" autocomplete="off">
+<button>Send</button>
+</form>
+<script>
+const $=id=>document.getElementById(id);
+function show(text,cls){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;$('chat').appendChild(d);scrollTo(0,document.body.scrollHeight);return d}
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const message=$('q').value.trim(); if(!message)return;
+  $('q').value=''; show(message,'me');
+  const out=show('Soch raha hai...','');
+  try{
+    const r=await fetch('/chat',{method:'POST',body:JSON.stringify({message,pin:$('pin').value,search:$('s').checked})});
+    out.textContent=(await r.json()).reply;
+  }catch(err){out.textContent='Server se connect nahi hua.'}
+};
+</script>
