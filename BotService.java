@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 
 public class BotService extends Service {
     static String pin;
-    private Process model;
+    private java.lang.Process model;
     private Brain brain;
     private PowerManager.WakeLock lock;
 
