@@ -24,9 +24,12 @@ jobs:
             -DBUILD_SHARED_LIBS=OFF -DGGML_OPENMP=OFF -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF \
             -DLLAMA_BUILD_TESTS=OFF
           cmake --build "$RUNNER_TEMP/llama/out" --target llama-server -j 4
-          mkdir -p build-libs/arm64-v8a build-assets
-          cp "$RUNNER_TEMP/llama/out/bin/llama-server" build-libs/arm64-v8a/libllama_server.so
-          cp page.html build-assets/
+          mkdir -p src/main/java/com/phonebot src/main/assets src/main/jniLibs/arm64-v8a
+          cp "$RUNNER_TEMP/llama/out/bin/llama-server" src/main/jniLibs/arm64-v8a/libllama_server.so
+          cp *.java src/main/java/com/phonebot/
+          cp AndroidManifest.xml src/main/
+          cp page.html src/main/assets/
+          sed -i '/sourceSets {/,/^    }/d' build.gradle
       - name: Build APK
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
