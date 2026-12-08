@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' version '8.5.2' }
+
+android {
+    namespace 'com.phonebot'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.phonebot'
+        minSdk 28
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['.']
+            java.include '*.java'
+            assets.srcDirs = ['build-assets']
+            jniLibs.srcDirs = ['build-libs']
+        }
+    }
+    packaging { jniLibs { useLegacyPackaging = true } }
+}
